@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d1c">
+<title>SUZIED — Knowledge Arcade</title>
+<style>
+:root{--bg:#070d1c;--panel:#0d1830;--panel2:#10213e;--line:#244d82;--blue:#58baff;--cyan:#8ee7ff;--text:#e5f2ff;--muted:#8aa6c8;--gold:#f4c76a;--green:#75e6b0;--red:#ff8295}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#16345c 0,#070d1c 48%);color:var(--text);font-family:ui-monospace,Consolas,monospace;min-height:100vh;padding:18px 12px 36px}
+button,input{font:inherit}button{cursor:pointer;color:var(--text);background:#10213e;border:2px solid var(--line);padding:12px;border-radius:4px;box-shadow:0 3px 0 #07101f;transition:.12s}button:active{transform:translateY(2px);box-shadow:none}button.primary{background:#14518a;border-color:#58baff;color:white;font-weight:900}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.logo{font-size:clamp(27px,8vw,44px);font-weight:1000;letter-spacing:3px;color:var(--blue);text-shadow:3px 3px #174275}.sub{font-size:10px;color:var(--muted);letter-spacing:2px}.pixel{image-rendering:pixelated}.panel{background:linear-gradient(145deg,#10203b,#0a1428);border:2px solid var(--line);box-shadow:0 5px 0 #030814, inset 0 0 0 2px #102644;padding:16px;margin:12px 0;border-radius:5px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#081326;border:1px solid #1d416e;padding:10px;text-align:center}.stat b{display:block;color:var(--cyan);font-size:20px}.catbox{display:flex;align-items:center;gap:12px}.cat{width:76px;height:76px;flex:none;image-rendering:pixelated}.title{font-size:18px;color:var(--cyan);font-weight:900}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{text-align:left;min-height:56px}.category span{display:block;color:var(--muted);font-size:10px;margin-top:5px}.hidden{display:none!important}.question{font-size:clamp(19px,5vw,27px);line-height:1.4;font-weight:900;margin:18px 0}.answer{width:100%;padding:14px;background:#050d1b;color:white;border:2px solid #28588d;border-radius:4px;outline:none}.answer:focus{border-color:var(--cyan)}.feedback{padding:12px;background:#081326;border-left:4px solid var(--green);margin-top:12px}.feedback.bad{border-color:var(--red)}.bar{height:9px;background:#061020;border:1px solid #244d82;margin:10px 0}.bar>div{height:100%;background:linear-gradient(90deg,#2478ca,#8ee7ff);width:100%;transition:width .2s linear}.stone{display:inline-flex;align-items:center;gap:8px;border:1px solid #315e8f;padding:8px;margin:4px;background:#081326}.stone i{font-style:normal;font-size:23px}.footer{text-align:center;color:#637f9f;font-size:10px;margin-top:22px;letter-spacing:2px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="logo">SUZIED<span style="color:#e5f2ff">.</span></div><div class="sub">THE KNOWLEDGE ARCADE</div></div><button id="soundBtn" aria-label="Toggle sound">♪ SOUND: OFF</button></header>
+
+<section id="home">
+ <div class="panel">
+  <div class="catbox">
+   <svg class="cat pixel" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-label="Pixel cat">
+    <rect x="2" y="2" width="3" height="3" fill="#111827"/><rect x="11" y="2" width="3" height="3" fill="#111827"/>
+    <rect x="3" y="4" width="10" height="9" fill="#182b49"/><rect x="2" y="6" width="12" height="6" fill="#263f65"/>
+    <rect x="4" y="7" width="2" height="2" fill="#70dcff"/><rect x="10" y="7" width="2" height="2" fill="#70dcff"/>
+    <rect x="7" y="10" width="2" height="1" fill="#f4b4c8"/><rect x="5" y="13" width="2" height="2" fill="#182b49"/><rect x="10" y="13" width="2" height="2" fill="#182b49"/>
+   </svg>
+   <div><div class="title">Welcome to the arcade.</div><div class="small muted">Your knowledge journey starts here.</div><div class="small" style="color:var(--gold);margin-top:5px">PLAYER: <span id="playerName">MIDNIGHT</span> · LV <span id="level">1</span></div></div>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><span class="small muted">BEST SCORE</span><b id="best">0</b></div>
+  <div class="stat"><span class="small muted">TOTAL XP</span><b id="xp">0</b></div>
+  <div class="stat"><span class="small muted">STONES</span><b id="stonesCount">0</b></div>
+ </div>
+ <div class="panel"><div class="row"><b class="title">CHOOSE YOUR ROUND</b><span class="small muted">10 QUESTIONS</span></div>
+  <div class="grid" style="margin-top:12px">
+   <button class="primary" data-mode="Classic">▶ CLASSIC<span>10 questions</span></button>
+   <button data-mode="Survival">♥ SURVIVAL<span>One wrong answer ends it</span></button>
+   <button data-mode="Daily">✦ DAILY<span>Today's fixed challenge</span></button>
+  </div>
+ </div>
+ <div class="panel"><b class="title">TOPIC SELECT</b><p class="small muted">Choose a subject or mix them all.</p><div class="grid" id="categories"></div></div>
+ <div class="panel"><div class="row"><b class="title">STONE VAULT</b><span class="small muted">REAL SPECIMENS</span></div><div id="vault" class="small muted">No discoveries yet. Go play!</div></div>
+</section>
+
+<section id="game" class="hidden">
+ <div class="panel">
+  <div class="row"><b id="modeLabel" class="title">CLASSIC</b><b id="round" class="small">1 / 10</b></div>
+  <div class="bar"><div id="timerBar"></div></div>
+  <div class="row small muted"><span id="categoryLabel">CATEGORY</span><span>TIME: <b id="timer">20</b>s</span></div>
+  <div class="question" id="question">Question goes here</div>
+  <form id="answerForm"><input class="answer" id="answer" placeholder="Type your answer..." autocomplete="off" required><button class="primary" style="width:100%;margin-top:10px">SUBMIT ANSWER ↗</button></form>
+  <div id="feedback" class="feedback hidden"></div>
+  <button id="next" class="primary hidden" style="width:100%;margin-top:12px">NEXT QUESTION →</button>
+  <div class="row small muted" style="margin-top:15px"><span>SCORE <b id="score">0</b></span><span>STREAK <b id="streak">0</b></span></div>
+ </div>
+ <button id="quit">← QUIT ROUND</button>
+</section>
+<section id="results" class="hidden"><div class="panel" style="text-align:center"><div class="sub">ROUND COMPLETE</div><div class="logo" style="font-size:38px" id="finalScore">0</div><div class="title">POINTS EARNED</div><p id="resultText" class="muted small"></p><button class="primary" id="homeBtn" style="width:100%">BACK TO ARCADE</button></div></section>
+<div class="footer">SUZIED · THINK FAST. KNOW MORE. COLLECT RARE THINGS.</div>
+</div>
+<script>
+const BANK={
+"Geography":[
+["Name a country beginning with M",["malta","mauritius","moldova","mongolia","morocco","mozambique"]],
+["Name a capital city in Africa",["gaborone","maseru","lilongwe","nairobi","kampala"]],
+["Name a European microstate",["andorra","monaco","san marino","liechtenstein"]],
+["Name an island nation",["comoros","tuvalu","kiribati","palau","maldives"]],
+["Name a desert",["namib","gobi","atacama","karakum","sahara"]],
+["Name a mountain range",["karakoram","urals","pyrenees","caucasus","andes"]]],
+"Art & Culture":[
+["Name an art movement",["fauvism","suprematism","vorticism","mannerism","impressionism","surrealism"]],
+["Name a painting technique",["sfumato","impasto","grisaille","chiaroscuro","encaustic"]],
+["Name a famous sculptor",["brancusi","giacometti","barbara hepworth","henry moore","rodin"]],
+["Name an architectural style",["brutalism","art nouveau","bauhaus","deconstructivism","gothic"]]],
+"Medicine":[
+["Name a branch of medicine",["neurology","cardiology","dermatology","ophthalmology","oncology","immunology"]],
+["Name a bone in the human body",["femur","stapes","clavicle","scapula","ulna","fibula"]],
+["Name a medical imaging method",["mri","ct scan","ultrasound","x ray","pet scan"]],
+["Name a blood component",["platelet","plasma","erythrocyte","leukocyte"]]],
+"Mathematics":[
+["Name a mathematical constant",["pi","e","phi","tau","gamma"]],
+["Name a type of number",["prime","composite","irrational","transcendental","imaginary"]],
+["Name a geometry term",["tessellation","polygon","tangent","hypotenuse","asymptote"]],
+["Name a famous theorem",["pythagorean theorem","fermat's last theorem","bayes' theorem","four color theorem"]]],
+"Science":[
+["Name a noble gas",["xenon","krypton","radon","argon","neon"]],
+["Name a moon of Jupiter",["io","europa","callisto","ganymede"]],
+["Name a geological phenomenon",["fulgurite","tektite","petrichor","cryovolcanism"]],
+["Name a type of cloud",["asperitas","mammatus","lenticular","noctilucent"]]],
+"Literature":[
+["Name a gothic novel",["dracula","carmilla","melmoth the wanderer","the monk"]],
+["Name a Russian novelist",["dostoevsky","turgenev","gogol","nabokov","tolstoy"]],
+["Name a literary movement",["symbolism","modernism","dadaism","surrealism","romanticism"]],
+["Name a literary device",["zeugma","anaphora","litotes","synecdoche","metonymy"]]],
+"Music":[
+["Name a shoegaze band",["slowdive","lush","swirlies","medicine","my bloody valentine"]],
+["Name a darkwave band",["clan of xymox","drab majesty","dead can dance","boy harsher"]],
+["Name a string instrument",["oud","erhu","kora","nyckelharpa","sitar"]],
+["Name a jazz subgenre",["bebop","hard bop","modal jazz","cool jazz","acid jazz"]]],
+"History":[
+["Name an ancient civilisation",["etruscan","minoans","phoenicians","sumerians","harappan"]],
+["Name an ancient city",["persepolis","carthage","ur","palmyra","babylon"]],
+["Name a historical dynasty",["safavid","pala","seljuk","chola","gupta"]],
+["Name an ancient writing system",["cuneiform","linear b","ogham","brahmi","hieroglyphics"]]],
+"Nature":[
+["Name a rare mineral",["benitoite","painite","jeremejevite","grandidierite","taaffeite"]],
+["Name a type of beetle",["weevil","bess beetle","jewel beetle","bombardier beetle"]],
+["Name a tree species",["baobab","ginkgo","araucaria","liquidambar"]],
+["Name a type of mushroom",["morel","inkcap","chanterelle","lion's mane"]]],
+"Food":[
+["Name a type of cheese",["taleggio","ossau iraty","epoisses","caciocavallo","roquefort"]],
+["Name a pasta shape",["trofie","radiatori","cavatelli","orecchiette"]],
+["Name a fermented food",["natto","tempeh","kimchi","surstromming"]],
+["Name a spice",["mace","sumac","asafoetida","grains of paradise"]]],
+"Philosophy":[
+["Name a philosophical concept",["existentialism","empiricism","nihilism","stoicism","dualism"]],
+["Name a branch of philosophy",["epistemology","metaphysics","ethics","aesthetics","logic"]],
+["Name a philosopher",["spinoza","kierkegaard","simone de beauvoir","nietzsche","confucius"]]],
+"Technology":[
+["Name a programming language",["python","rust","kotlin","haskell","lua"]],
+["Name a computer storage unit",["gigabyte","terabyte","petabyte","exabyte"]],
+["Name a computer network term",["packet","router","firewall","latency","bandwidth"]]]
+};
+const $=id=>document.getElementById(id);let selected="Mixed",mode="Classic",questions=[],index=0,score=0,streak=0,timer=20,clock=null,locked=false,sound=false,audio=null;
+let data=JSON.parse(localStorage.getItem("suzied-save")||'{"best":0,"xp":0,"stones":[]}');
+const categories=["Mixed",...Object.keys(BANK)];
+$("categories").innerHTML=categories.map(c=>`<button class="category ${c==="Mixed"?"primary":""}" data-cat="${c}">${c.toUpperCase()}<span>${c==="Mixed"?"All subjects":BANK[c].length+" question sets"}</span></button>`).join("");
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("primary",x.dataset.cat===selected));});
+function save(){localStorage.setItem("suzied-save",JSON.stringify(data));$("best").textContent=data.best.toLocaleString();$("xp").textContent=data.xp.toLocaleString();$("level").textContent=1+Math.floor(data.xp/1000);$("stonesCount").textContent=data.stones.length;$("vault").innerHTML=data.stones.length?data.stones.map(s=>`<span class="stone"><i>◆</i>${s}</span>`).join(""):"No discoveries yet. Go play!"}
+function beep(freq=600,duration=.07){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=freq;o.type="square";g.gain.value=.035;o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.stop(audio.currentTime+duration)}catch(e){}}
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent="♪ SOUND: "+(sound?"ON":"OFF");beep(700)};
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(m){mode=m;let pool=selected==="Mixed"?Object.entries(BANK).flatMap(([c,qs])=>qs.map(q=>[c,...q])):BANK[selected].map(q=>[selected,...q]);questions=shuffle(pool).slice(0,Math.min(10,pool.length));index=0;score=0;streak=0;$("home").classList.add("hidden");$("results").classList.add("hidden");$("game").classList.remove("hidden");$("modeLabel").textContent=mode.toUpperCase();showQuestion()}
+function showQuestion(){locked=false;timer=20;$("round").textContent=(index+1)+" / "+questions.length;$("categoryLabel").textContent=questions[index][0].toUpperCase();$("question").textContent=questions[index][1];$("answer").value="";$("answer").disabled=false;$("answerForm").classList.remove("hidden");$("feedback").classList.add("hidden");$("next").classList.add("hidden");$("score").textContent=score.toLocaleString();$("streak").textContent=streak;$("timer").textContent=timer;$("timerBar").style.width="100%";clearInterval(clock);clock=setInterval(()=>{timer--;$("timer").textContent=timer;$("timerBar").style.width=(timer/20*100)+"%";if(timer<=0)submitAnswer(true)},1000);$("answer").focus()}
+function submitAnswer(timeout=false){if(locked)return;locked=true;clearInterval(clock);let val=timeout?"":$("answer").value.trim().toLowerCase();let q=questions[index],accepted=q[2].map(x=>x.toLowerCase());let ok=accepted.includes(val);$("answer").disabled=true;$("answerForm").classList.add("hidden");$("feedback").classList.remove("hidden");if(ok){streak++;let pts=1000+Math.min(8999,Math.floor((timer/20)*3000)+streak*150);score+=pts;data.xp+=pts;let rare=q[0]==="Nature"&&["benitoite","painite","jeremejevite","grandidierite","taaffeite"].includes(val);if(rare&&!data.stones.includes(val))data.stones.push(val);$("feedback").innerHTML=`<b style="color:var(--green)">✓ CORRECT · +${pts.toLocaleString()} XP</b><div class="small muted" style="margin-top:5px">${rare?"RARE SPECIMEN DISCOVERED · "+val.toUpperCase():"Streak: "+streak}</div>`;beep(880)}else{streak=0;$("feedback").classList.add("bad");$("feedback").innerHTML=`<b style="color:var(--red)">${timeout?"TIME'S UP":"NOT QUITE"}</b><div class="small muted" style="margin-top:5px">Accepted examples: ${q[2].slice(0,4).join(", ")}</div>`;beep(180)}
+$("score").textContent=score.toLocaleString();$("streak").textContent=streak;save();$("next").textContent=index===questions.length-1?"FINISH ROUND →":"NEXT QUESTION →";$("next").classList.remove("hidden");if(mode==="Survival"&&!ok)$("next").textContent="RUN ENDED · SEE RESULTS"}
+$("answerForm").onsubmit=e=>{e.preventDefault();submitAnswer()};$("next").onclick=()=>{if(mode==="Survival"&&streak===0){finish();return}index++;if(index>=questions.length)finish();else showQuestion()};
+function finish(){clearInterval(clock);data.best=Math.max(data.best,score);save();$("game").classList.add("hidden");$("results").classList.remove("hidden");$("finalScore").textContent=score.toLocaleString();$("resultText").textContent=`You earned ${score.toLocaleString()} points and ${score.toLocaleString()} XP. Keep learning, keep collecting.`}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>start(b.dataset.mode));$("quit").onclick=()=>{clearInterval(clock);$("game").classList.add("hidden");$("home").classList.remove("hidden")};$("homeBtn").onclick=()=>{$("results").classList.add("hidden");$("home").classList.remove("hidden")};save();
+</script>
+</body></html>
